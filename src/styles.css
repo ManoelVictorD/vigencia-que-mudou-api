@@ -1,7 +1,7 @@
 :root{--bg:#f4f1e8;--surface:#ffffff;--ink:#17233b;--muted:#4b5872;--primary:#1e3a5f;--accent:#991b1b;--danger:#991b1b;--ok:#166534;--line:#c9cfdd;--btn-text:#ffffff;--radius:6px;--container:1200px;--s1:0.5rem;--s2:1rem;--s3:1.5rem;--s4:2.5rem;--fonte-display:Georgia, 'Times New Roman', serif;--fonte-corpo:'Trebuchet MS', Verdana, sans-serif;--t-base:1rem;--t-pequeno:0.9rem;--t-h1:clamp(2.2rem,6vw,4.2rem);--t-h2:1.6rem;--alvo:44px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fonte-corpo);font-size:var(--t-base);line-height:1.55}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fonte-corpo);font-size:var(--t-base);line-height:1.55;overflow-wrap:anywhere}
 .pular{position:absolute;left:var(--s2);top:-100px;background:var(--primary);color:var(--btn-text);padding:var(--s2);z-index:10}
 .pular:focus{top:var(--s2)}
 .topo,.coluna{max-width:var(--container);margin:0 auto;padding:var(--s3) var(--s2)}
