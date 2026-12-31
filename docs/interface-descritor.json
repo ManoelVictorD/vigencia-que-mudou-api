@@ -1,0 +1,28 @@
+{
+  "nome": "vigencia-que-mudou-api",
+  "tipo_interface": "APIs",
+  "secoes": [
+    "calendario",
+    "formulario",
+    "api",
+    "veredito"
+  ],
+  "header_nav": "faixa-fiscal",
+  "cards": {
+    "geometria": "grade-calendario",
+    "raio": "6px",
+    "sombra": "leve",
+    "colunas": 3
+  },
+  "tipografia": {
+    "display": "Georgia",
+    "corpo": "Trebuchet",
+    "escala": "1.2"
+  },
+  "espacamento": {
+    "ritmo": "18px",
+    "container": "1200px"
+  },
+  "grafico": "linha-vigencia",
+  "rolagem": "pagina-media"
+}

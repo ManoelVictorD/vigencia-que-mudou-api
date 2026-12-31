@@ -1,0 +1,5 @@
+# Vigência que Mudou API
+
+API livre de vigências versionadas de CBS, IBS e Imposto Seletivo: regra vigente, regra anterior, fonte, decisão que mudou e webhook de mudança.
+
+Fonte do caso: Agência Brasil via Compucenter e SabeSistemas, atualizado em 22/12/2026; análise de mercado de 22/12/2026. Demonstração: https://manoelvictord.github.io/vigencia-que-mudou-api/ Código: https://github.com/ManoelVictorD/vigencia-que-mudou-api

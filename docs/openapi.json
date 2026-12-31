@@ -1,0 +1,46 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Vigência que Mudou API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/saude": {
+      "get": {
+        "summary": "Saúde"
+      }
+    },
+    "/vigencia": {
+      "get": {
+        "summary": "Regra vigente por tributo e data",
+        "parameters": [
+          {
+            "name": "tributo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ]
+      }
+    },
+    "/vigencias": {
+      "get": {
+        "summary": "Histórico versionado"
+      }
+    },
+    "/analisar": {
+      "post": {
+        "summary": "Veredito completo"
+      }
+    }
+  }
+}
