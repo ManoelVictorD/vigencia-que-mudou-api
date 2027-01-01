@@ -42,3 +42,19 @@ inexistente, nunca por improbabilidade.
 | ESP-19 | Release e supply chain | PASSA | Actions por SHA com `actions.lock`, Dependabot com cooldown, SBOM e atestação na release |
 | ESP-20 | Observabilidade e incidente | PASSA | rota `/saude`, uptime horário, runbook com diagnóstico por sintoma e escalação |
 | ESP-21 | Dados, ML e IA | N/A | sem modelo de ML ou IA própria, superfície inexistente; regras determinísticas com fonte |
+
+## Passada ESP-08 a ESP-14 de 2027-01-01 (A204)
+
+Registro de 2027-01-01, base 5b57df64d435, para a API de vigências versionadas de CBS, IBS e Imposto Seletivo, com regra vigente, anterior e webhook de mudança. API pública sem conta, com serviço para ensaiar recuperação.
+
+| Disciplina | Veredito | Evidência |
+| --- | --- | --- |
+| ESP-08 desktop | N/A | sem Electron nem webview; API HTTP e página estática |
+| ESP-09 IoT | N/A | nenhum dispositivo; busca por firmware e MQTT sem resultado |
+| ESP-10 cloud e SRE | PASSA | ensaio DiRT do serviço em docs/SLO.md, com /saude e tabela congelada |
+| ESP-11 ofensiva | N/A | API pública sem conta, sem senha e sem recuperação |
+| ESP-12 defensiva e AppSec | PASSA | docs/REVISAO-DESENHO-SEGURANCA.md, PW.2 sobre regra não publicada e corpo limitado |
+| ESP-13 privacidade e LGPD | N/A | tributo e data públicos, material colado só em memória, fronteira em PRIVACY.md |
+| ESP-14 QA | PASSA | teste de ramificações de regraNaData, janela fechada, aberta e fora |
+
+Decisão exercitada no ESP-14: regraNaData em src/lib/nucleo.js, que encontra a regra do tributo na data ou devolve nulo sem inventar vigência. Cobertura de ramificações mede alcance do teste, nunca prova de correção nem de requisito presente; ramificação não exercitada desta decisão: nenhuma conhecida após a passada.

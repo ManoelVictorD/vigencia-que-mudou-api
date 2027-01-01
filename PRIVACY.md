@@ -17,3 +17,14 @@ Referencia: LGPD, Lei 13.709/2018, artigo 18. Neste projeto: material colado par
 - **Registro:** cada pedido recebido pelo canal e registrado com data,
   direito exercido e resposta dada, sem guardar dado alem do necessario
   para provar o atendimento.
+
+## Dano por tratamento de dado pessoal (LGPD, art. 42), fronteira de 2027-01-01
+
+A API trata tributo, data e regra pública; material colado para
+análise fica na memória e some ao fechar, sem conta, sem cookie e sem
+registro de quem chamou. Não há controlador nem operador tratando
+dado pessoal neste desenho, logo o mapa do art. 42 não tem operação:
+N/A por superfície inexistente. Gatilho: assinatura de webhook com
+e-mail ou documento de empresa cria titular e operador, e aí mapa de
+responsabilidade, canal de dano e prova preservada entram antes do
+cadastro.
