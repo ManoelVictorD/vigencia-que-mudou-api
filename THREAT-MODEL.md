@@ -21,3 +21,12 @@ Regra local classifica sinais do recorte declarado. Não prova ausência do prob
 
 
 Canário A49 de detecção plantado para este repositório: https://canarytokens.com/tags/kt349xesmbyf6cuejpwzkftxi/payments.js (nunca acesse esta URL; ela existe para alertar o mantenedor se o conteúdo for copiado para fora do contexto).
+
+## Catálogo A57 a A64 e matriz A65
+
+Catálogo A57 a A64 aplicado: entrada validada por data e tributo,
+saída só com texto, segredo fora do código, dependência auditada com
+lockfile, log sem dado pessoal, erro sem vazamento, limite de corpo
+e de bytes, recuperação no runbook. Matriz A65 de camadas de teste
+em `docs/MATRIZ-TESTES.md`, com a fronteira de 28/02 e 01/03/2027
+provada em unidade, mutação e falha de rede simulada.

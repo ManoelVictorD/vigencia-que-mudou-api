@@ -19,3 +19,13 @@ test("identidade propria e alvos de toque", () => {
   assert.match(css, /--alvo:44px/);
   assert.ok(!css.includes("#0A1628") && !css.includes("#00D4B8"));
 });
+test("estados carregando, vazio e erro reais na pagina", () => {
+  assert.match(html, /data-estado="carregando"/);
+  assert.match(html, /aria-busy="true"/);
+  assert.match(html, /id="erro" class="erro" role="alert" hidden/);
+  assert.match(main, /dataset\.estado="carregando"/);
+  assert.match(main, /function mostrarErro/);
+  assert.match(main, /data da operação precisa ser uma data real/);
+  assert.match(main, /dataset\.estado="vazio"/);
+  assert.match(css, /@media \(forced-colors: active\)/);
+});

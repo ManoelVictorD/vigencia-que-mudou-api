@@ -17,10 +17,17 @@ function mostrar(r){ultimo=r;$("vazio").hidden=true;$("painel").hidden=false;$("
  progresso();$("estado").textContent="Estado: análise concluída localmente. "+r.resumo;}
 function progresso(){const caixas=[...document.querySelectorAll("#roteiro input")];const feitos=caixas.filter((c)=>c.checked).length;
  $("progresso").textContent=caixas.length?"Progresso do roteiro: "+feitos+" de "+caixas.length+" passos.":"";}
-function analisarAgora(){try{mostrar(nucleo.analisar(lerFormulario()));}catch(erro){$("estado").textContent="Estado: erro ao analisar. "+String(erro.message||erro);}}
+function dataReal(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+"T00:00:00Z");return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===s;}
+function mostrarErro(mensagem,campoId){const caixa=$("erro");caixa.hidden=false;caixa.textContent=mensagem;$("painel").hidden=true;$("vazio").hidden=false;ultimo=null;const est=$("estado");est.dataset.estado="erro";est.setAttribute("aria-busy","false");est.textContent="Estado: erro nos dados da consulta. Corrija o campo indicado e analise de novo.";const el=$(campoId);if(el){el.setAttribute("aria-invalid","true");el.focus();}}
+function analisarAgora(){const est=$("estado");est.dataset.estado="carregando";est.setAttribute("aria-busy","true");est.textContent="Estado: carregando a conferência da vigência na data informada.";$("erro").hidden=true;for(const c of CAMPOS){const el=$(c);if(el)el.removeAttribute("aria-invalid");}
+ requestAnimationFrame(()=>{const dados=lerFormulario();
+  if(!dataReal(dados.data)){mostrarErro("Erro: a data da operação precisa ser uma data real no formato AAAA-MM-DD, por exemplo 2027-01-15.","data");return;}
+  if(dados.calendarioSistema&&!dataReal(dados.calendarioSistema)){mostrarErro("Erro: a data de início da cobrança no seu sistema precisa ser uma data real no formato AAAA-MM-DD.","calendarioSistema");return;}
+  try{mostrar(nucleo.analisar(dados));est.dataset.estado="sucesso";est.setAttribute("aria-busy","false");}
+  catch(erro){mostrarErro("Erro ao analisar: "+String(erro.message||erro),"data");}});}
 document.querySelectorAll("[data-exemplo]").forEach((b)=>b.addEventListener("click",()=>{preencher(EXEMPLOS[b.dataset.exemplo]);analisarAgora();}));
 $("formulario").addEventListener("submit",(e)=>{e.preventDefault();analisarAgora();});
-$("limpar").addEventListener("click",()=>{$("painel").hidden=true;$("vazio").hidden=false;ultimo=null;$("estado").textContent="Estado: resultado limpo. Nenhum dado foi enviado a lugar algum.";});
+$("limpar").addEventListener("click",()=>{$("painel").hidden=true;$("vazio").hidden=false;$("erro").hidden=true;ultimo=null;const est=$("estado");est.dataset.estado="vazio";est.setAttribute("aria-busy","false");est.textContent="Estado: resultado limpo, nenhuma análise ainda. Nenhum dado foi enviado a lugar algum.";});
 $("baixar").addEventListener("click",()=>{if(!ultimo)return;const blob=new Blob([nucleo.relatorioMarkdown(ultimo,new Date().toISOString().slice(0,10))],{type:"text/markdown"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="relatorio.md";a.click();URL.revokeObjectURL(a.href);});
 $("copiar").addEventListener("click",async()=>{if(!ultimo)return;try{await navigator.clipboard.writeText(nucleo.relatorioMarkdown(ultimo,new Date().toISOString().slice(0,10)));
@@ -98,3 +105,5 @@ if(extraCaixa){
   :[["Desktop local","Electron com isolamento de contexto e sem rede"],["Mesmo núcleo","A demo web e o desktop usam a mesma regra"],["Quarentena","Nada da skill é executado na auditoria"]];
  for(const [t,d] of cartoes){const a=document.createElement("article");a.append(textoEl("h3",t),textoEl("p",d));extraCaixa.append(a);}
 }
+
+{const est=$("estado");est.dataset.estado="vazio";est.setAttribute("aria-busy","false");est.textContent="Estado: aguardando análise. Nenhum dado foi enviado a lugar algum.";}

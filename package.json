@@ -10,7 +10,7 @@
   },
   "scripts": {
     "design-lint": "node scripts/design-lint.mjs",
-    "test": "node --test tests/nucleo.test.js tests/ui.test.js tests/qualidade.test.js",
+    "test": "node --test tests/nucleo.test.js tests/ui.test.js tests/qualidade.test.js tests/falha-rede.test.js",
     "check": "node scripts/check.mjs",
     "fuzz": "node scripts/fuzz.mjs",
     "mutation": "node scripts/mutation.mjs",
@@ -20,9 +20,10 @@
     "typecheck": "node scripts/typecheck.mjs",
     "perf-budget": "node scripts/perf-budget.mjs",
     "console-check": "node scripts/console-check.mjs",
-    "start": "node src/server.mjs"
+    "start": "node src/server.mjs",
+    "falha-rede": "node scripts/falha-rede-check.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=24.24.0"
   }
 }

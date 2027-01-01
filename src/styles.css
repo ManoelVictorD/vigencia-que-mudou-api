@@ -63,3 +63,16 @@ a{color:var(--primary)}
 .layout-estrada .topo{border-bottom:14px dashed var(--accent)}
 @media (max-width:640px){.bloco{padding:var(--s2)}.barra-linha{grid-template-columns:1fr}.nota{font-size:2.4rem}table{font-size:0.82rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.erro{border:2px solid var(--danger);background:var(--surface);color:var(--danger);padding:var(--s2);border-radius:var(--radius)}
+.estado[data-estado="carregando"]{border-left:var(--s1) solid var(--primary);padding-left:var(--s2)}
+input[aria-invalid="true"]{outline:3px solid var(--danger);outline-offset:2px}
+@media (forced-colors: active){
+  body,.bloco,.topo,.caso{background:Canvas;color:CanvasText}
+  .bloco,.caso,button,input,select{border:2px solid CanvasText}
+  button,.primario{background:ButtonFace;color:ButtonText;forced-color-adjust:none}
+  a{color:LinkText}
+  .barra span{background:Highlight;forced-color-adjust:none}
+  .achados .alta,.achados .media,.achados .baixa{border-left:var(--s1) solid Highlight}
+  :focus-visible{outline:3px solid Highlight}
+  .erro{background:Canvas;color:CanvasText;border-color:Highlight}
+}

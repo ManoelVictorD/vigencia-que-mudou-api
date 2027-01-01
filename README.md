@@ -28,3 +28,21 @@ MIT. Projeto de portfólio de Manoel Victor Duarte.
 
 
 Canário A49 de detecção plantado para este repositório: https://canarytokens.com/tags/kt349xesmbyf6cuejpwzkftxi/payments.js (nunca acesse esta URL; ela existe para alertar o mantenedor se o conteúdo for copiado para fora do contexto).
+
+## Catálogo A57 a A64 aplicado às vigências
+
+- A57 entrada validada: tributo, data, documento e calendário conferidos, data inválida gera erro nomeado na tela e regra não publicada na API.
+- A58 saída codificada: veredito renderizado só com texto, CSP com connect-src none na página.
+- A59 segredo fora do código: API sem credencial, Gitleaks e TruffleHog no histórico completo.
+- A60 dependência auditada: zero dependência de runtime, ferramentas visuais com lockfile, npm audit, Socket e SBOM.
+- A61 log sem dado pessoal: consulta roda local, servidor não guarda o corpo da análise.
+- A62 erro sem vazamento: 404 de regra não publicada e 400 de JSON inválido, sem detalhe interno.
+- A63 limite de tamanho e taxa: corpo do POST limitado a 64 KB, orçamento de bytes da página e fuzz determinístico.
+- A64 recuperação documentada: runbook em `docs/RUNBOOK.md` e drill de rollback exercitado no CI.
+
+## Matriz A65 de camadas de teste
+
+A matriz de camadas de teste está em `docs/MATRIZ-TESTES.md`: unidade
+das fronteiras de vigência, cobertura com limiar, mutação com break
+100, falha de rede simulada, axe, regressão visual, console
+silencioso e contrato OpenAPI, com N/A só por superfície inexistente.

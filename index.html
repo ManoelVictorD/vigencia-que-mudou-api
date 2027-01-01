@@ -45,7 +45,8 @@
 </div>
 <div class="acoes"><button type="submit" id="analisar" class="primario">Analisar agora</button><button type="button" id="limpar">Limpar resultado</button></div>
 </form>
-<p id="estado" class="estado" role="status" aria-live="polite">Estado: aguardando análise. Nenhum dado foi enviado a lugar algum.</p>
+<p id="estado" class="estado" role="status" aria-live="polite" aria-busy="true" data-estado="carregando">Estado: carregando a conferência de vigências. Um instante.</p>
+<p id="erro" class="erro" role="alert" hidden></p>
 </section>
 <section class="bloco" aria-labelledby="titulo-extra"><h2 id="titulo-extra">API e webhook</h2><div id="extra-conteudo" class="grade-cartoes"></div></section>
 <section class="bloco" aria-labelledby="titulo-resultado" id="resultado">
